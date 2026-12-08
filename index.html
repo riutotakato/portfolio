@@ -5,1409 +5,1540 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rayhan Muammar Shidqi - Web Portfolio</title>
+  <title>Rayhan Muammar Shidqi // Game Developer Portfolio</title>
 
-  <!--
-    - favicon
-  -->
+  <!-- Favicon -->
   <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
 
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
+  <!-- Google Fonts: Rajdhani (HUD Display), Plus Jakarta Sans (Clean UI), JetBrains Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
-<body class="default-bg">
+<body class="theme-tactical">
 
-  <!--
-    - #MAIN
-  -->
+  <!-- Ambient Background Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
 
-  <main>
+  <!-- Top System Telemetry Bar -->
+  <header class="hud-topbar">
+    <div class="hud-topbar-inner">
+      <div class="hud-brand">
+        <span class="hud-pulse-dot" aria-hidden="true"></span>
+        <span class="hud-sys-label">SYS://RAYHAN.DEV</span>
+        <span class="hud-divider" aria-hidden="true">|</span>
+        <span class="hud-status-badge">LFG // OPEN TO WORK</span>
+      </div>
 
-    <!--
-      - #SIDEBAR
-    -->
+      <div class="hud-controls">
+        <!-- Global Mini Sound Test Player -->
+        <div class="hud-bgm-mini" id="hud-bgm-mini">
+          <button class="hud-icon-btn" id="hud-music-toggle" type="button" aria-label="Toggle Original BGM">
+            <ion-icon name="musical-notes-outline"></ion-icon>
+          </button>
+          <span class="hud-bgm-label" id="hud-bgm-label">OST: OFF</span>
+          <button class="hud-icon-btn hud-icon-btn--sm" id="hud-music-next" type="button" aria-label="Next BGM Track" title="Next Track">
+            <ion-icon name="play-skip-forward-outline"></ion-icon>
+          </button>
+        </div>
 
-    <aside class="sidebar" data-sidebar>
+        <!-- UI SFX Toggle -->
+        <button class="hud-sfx-btn active" id="sfx-toggle" type="button" aria-pressed="true" title="Toggle UI Cursor SFX">
+          <ion-icon name="volume-high-outline"></ion-icon>
+          <span>SFX</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-      <div class="sidebar-info">
+  <!-- Main Workspace Shell -->
+  <main class="hud-shell">
 
-        <div id="profileCard" style="cursor: pointer;">
-  <img id="profilePic" src="./assets/images/my-avatar.jpeg" alt="Foto Profil" width="180">
-  <h2 id="profileName">Rayhan Shidqi</h2>
-  <p id="profileDesc">Game Developer</p>
-</div>
+    <!-- #SIDEBAR: CHARACTER SHEET / PLAYER CARD -->
+    <aside class="sidebar hud-panel" data-sidebar>
+      <div class="hud-corner hud-corner-tl" aria-hidden="true"></div>
+      <div class="hud-corner hud-corner-br" aria-hidden="true"></div>
 
+      <div class="sidebar-header">
+        <div class="panel-tag">
+          <span>PLAYER CARD</span>
+          <span class="panel-code" id="persona-code">ID // DEV-01</span>
+        </div>
 
+        <!-- Interactive Persona Switcher (Rayhan Shidqi <-> Riuto Takato) -->
+        <div class="profile-card" id="profileCard" role="button" tabindex="0" aria-label="Toggle between Game Developer and Gamer persona">
+          <div class="avatar-frame">
+            <img id="profilePic" src="./assets/images/my-avatar.jpeg" alt="Rayhan Muammar Shidqi Profile Picture" width="160" height="160">
+            <span class="avatar-scan" aria-hidden="true"></span>
+            <span class="avatar-lvl-badge" id="personaBadge">LV.26 DEV</span>
+          </div>
 
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
+          <div class="profile-identity">
+            <h1 class="profile-name" id="profileName">Rayhan Shidqi</h1>
+            <p class="profile-role" id="profileDesc">Game Developer</p>
+            <span class="persona-switch-hint">
+              <ion-icon name="swap-horizontal-outline"></ion-icon>
+              <span>Hover or click to switch persona</span>
+            </span>
+          </div>
+        </div>
 
+        <!-- RPG Quick Stats Strip -->
+        <div class="character-mini-stats">
+          <div class="mini-stat">
+            <span class="mini-stat-label">CLASS</span>
+            <span class="mini-stat-val">Game / Narrative</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">TITLES</span>
+            <span class="mini-stat-val">9 Projects</span>
+          </div>
+        </div>
+
+        <button class="info_more-btn" data-sidebar-btn type="button">
+          <span>Show Character Intel</span>
           <ion-icon name="chevron-down"></ion-icon>
         </button>
-
       </div>
 
       <div class="sidebar-info_more">
+        <div class="hud-separator"></div>
 
-        <div class="separator"></div>
-
+        <!-- Contact Telemetry -->
         <ul class="contacts-list">
-
           <li class="contact-item">
-
             <div class="icon-box">
               <ion-icon name="mail-outline"></ion-icon>
             </div>
-
             <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="https://mail.google.com/mail/u/5/#inbox?compose=new" class="contact-link">rayhanshidqi07@gmail.com</a>
+              <p class="contact-title">EMAIL</p>
+              <a href="mailto:rayhanshidqi07@gmail.com" class="contact-link">rayhanshidqi07@gmail.com</a>
             </div>
-
           </li>
 
           <li class="contact-item">
-
             <div class="icon-box">
               <ion-icon name="location-outline"></ion-icon>
             </div>
-
             <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Jakarta, Indonesia</address>
+              <p class="contact-title">BASE LOCATION</p>
+              <address class="contact-address">Jakarta, Indonesia</address>
             </div>
-
           </li>
-
         </ul>
 
-        <div class="separator"></div>
+        <div class="hud-separator"></div>
 
-<div class="info-content">
-  <h1 class="name" title="Highlight">Highlight</h1>
+        <!-- Featured Cartridge Highlight Carousel -->
+        <div class="highlight-box">
+          <div class="highlight-header">
+            <span class="highlight-title">FEATURED BUILDS</span>
+            <span class="highlight-counter" id="slide-counter">01 / 03</span>
+          </div>
 
-  <div class="sidebar-slider">
-    <div class="slider-track">
-      <img src="./assets/images/project-2.png" alt="Project 2" class="slide-img" data-scroll-target="portfolio">
-      <img src="./assets/images/project-4.jpg" alt="Project 1" class="slide-img" data-scroll-target="portfolio">
-      <img src="./assets/images/project-3.jpg" alt="Project 3" class="slide-img" data-scroll-target="portfolio">
-    </div>
+          <div class="sidebar-slider">
+            <div class="slider-track">
+              <div class="slide-item" data-scroll-target="portfolio">
+                <img src="./assets/images/project-2.png" alt="Zozo and the Lost Dreams" class="slide-img">
+                <span class="slide-caption">Zozo &amp; the Lost Dreams</span>
+              </div>
+              <div class="slide-item" data-scroll-target="portfolio">
+                <img src="./assets/images/project-4.jpg" alt="Port of Jumanah" class="slide-img">
+                <span class="slide-caption">Port of Jumanah</span>
+              </div>
+              <div class="slide-item" data-scroll-target="portfolio">
+                <img src="./assets/images/project-3.jpg" alt="RATURU: HOME FEVER" class="slide-img">
+                <span class="slide-caption">RATURU: HOME FEVER</span>
+              </div>
+            </div>
 
-    <div class="slider-controls">
-      <button id="prev-slide">&#10094;</button>
-      <button id="next-slide">&#10095;</button>
-    </div>
-  </div>
-</div>
+            <div class="slider-controls">
+              <button id="prev-slide" type="button" aria-label="Previous Featured Build">&#10094;</button>
+              <button id="next-slide" type="button" aria-label="Next Featured Build">&#10095;</button>
+            </div>
+          </div>
+        </div>
 
-        <div class="separator"></div>
+        <div class="hud-separator"></div>
 
+        <!-- Social Guild Links -->
         <ul class="social-list">
-
           <li class="social-item">
-            <a href="https://www.linkedin.com/in/rayhanmuammarshidqi/" class="social-link">
+            <a href="https://www.linkedin.com/in/rayhanmuammarshidqi/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" title="LinkedIn">
               <ion-icon name="logo-linkedin"></ion-icon>
             </a>
           </li>
-
           <li class="social-item">
-            <a href="https://discord.com/users/790121136079896606" class="social-link">
+            <a href="https://discord.com/users/790121136079896606" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Discord" title="Discord">
               <ion-icon name="logo-discord"></ion-icon>
             </a>
           </li>
-
           <li class="social-item">
-            <a href="https://www.instagram.com/raymoeammer_" class="social-link">
+            <a href="https://www.instagram.com/raymoeammer_" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram" title="Instagram">
               <ion-icon name="logo-instagram"></ion-icon>
             </a>
           </li>
-
           <li class="social-item">
-            <a href="https://github.com/riutotakato" class="social-link">
+            <a href="https://github.com/riutotakato" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" title="GitHub">
               <ion-icon name="logo-github"></ion-icon>
             </a>
           </li>
-
         </ul>
-
       </div>
-
     </aside>
 
+    <!-- #MAIN-CONTENT -->
+    <div class="main-content hud-panel">
+      <div class="hud-corner hud-corner-tl" aria-hidden="true"></div>
+      <div class="hud-corner hud-corner-br" aria-hidden="true"></div>
 
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
+      <!-- #NAVBAR: COMMAND MENU -->
+      <nav class="navbar" aria-label="Primary Navigation">
         <ul class="navbar-list">
-
           <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>Home</button>
+            <button class="navbar-link active" data-nav-link="home" type="button">
+              <span class="nav-idx">01</span>
+              <span class="nav-text">Home</span>
+            </button>
           </li>
-
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>About</button>
+            <button class="navbar-link" data-nav-link="about" type="button">
+              <span class="nav-idx">02</span>
+              <span class="nav-text">About</span>
+            </button>
           </li>
-
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Skill</button>
+            <button class="navbar-link" data-nav-link="skill" type="button">
+              <span class="nav-idx">03</span>
+              <span class="nav-text">Skill</span>
+            </button>
           </li>
-
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
+            <button class="navbar-link" data-nav-link="portfolio" type="button">
+              <span class="nav-idx">04</span>
+              <span class="nav-text">Portfolio</span>
+            </button>
           </li>
-
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
+            <button class="navbar-link" data-nav-link="contact" type="button">
+              <span class="nav-idx">05</span>
+              <span class="nav-text">Contact</span>
+            </button>
           </li>
-
         </ul>
-
       </nav>
 
-      <!--
-        - #HOME
-      -->
-
-      <article class="home active" data-page="home">
-
-        <header>
+      <!-- ============================================
+           #HOME: BRIEFING / TITLE SCREEN
+           ============================================ -->
+      <article class="page home active" data-page="home">
+        <header class="article-header">
+          <span class="section-kicker">MISSION BRIEFING // START MENU</span>
           <h2 class="h2 article-title">Home</h2>
         </header>
 
+        <!-- Hero Dialogue Box -->
+        <section class="hero-stage">
+          <div class="hero-status-line">
+            <span class="tag-chip tag-chip--cyan">GAME DESIGNER</span>
+            <span class="tag-chip tag-chip--gold">NARRATIVE DESIGNER</span>
+            <span class="tag-chip tag-chip--green">INTERNSHIP / FULL-TIME / REMOTE / HYBRID</span>
+          </div>
 
-  <!-- Profile Info -->
-  <section class="service">
+          <h3 class="hero-headline">
+            <span id="hero-typewriter"></span><span class="cursor-blink" aria-hidden="true">_</span>
+          </h3>
 
-          <h3 class="h3 service-title" id="hero-typewriter"></h3>
-          <ul class="service-list"></ul>
+          <div class="dialogue-box">
+            <div class="dialogue-speaker">
+              <span class="speaker-pip"></span>
+              <span>RAYHAN.LOG</span>
+            </div>
+            <p class="dialogue-text">
+              An Enthusiast JRPG Gamer that interested in Game Development Industry in role Game Designer and Narrative-driven story for game. looking for some work company such as internship, fulltime, remote and hybrid opportunity jobs.
+            </p>
+          </div>
 
+          <div class="hero-actions">
+            <button class="btn-tactical btn-primary" id="go-to-contact" type="button">
+              <ion-icon name="paper-plane-outline"></ion-icon>
+              <span>Contact Me</span>
+            </button>
+            <a href="./assets/cv/cvrayhan.pdf" download class="btn-tactical btn-secondary">
+              <ion-icon name="download-outline"></ion-icon>
+              <span>Download CV</span>
+            </a>
+            <button class="btn-tactical btn-ghost" id="go-to-portfolio" type="button">
+              <ion-icon name="game-controller-outline"></ion-icon>
+              <span>Explore Games (9)</span>
+            </button>
+          </div>
         </section>
 
-        <section class="about-text">
-  <p>
-    An Enthusiast JRPG Gamer that interested in Game Development Industry in role Game Designer and Narrative-driven story for game. looking for some work company such as internship, fulltime, remote and hybrid opportunity jobs.
-  </p>
-</section>
-
-  <div class="home-contact-btn" style="display: flex; gap: 12px; align-items: center; margin-bottom: 30px;">
-  <button class="btn-contact-me" id="go-to-contact">Contact Me</button>
-  <a href="./assets/cv/cvrayhan.pdf" download class="btn-download-cv">Download CV</a>
-</div>
-
-<!-- Audio player tanpa loop -->
-<audio id="bg-music"></audio>
-
-        <section class="service">
+        <!-- Role Class Loadout Cards -->
+        <section class="classes-section">
+          <div class="section-heading-row">
+            <h3 class="h3 section-title">Core Classes</h3>
+            <span class="section-sub">PRIMARY SPECIALIZATIONS</span>
+          </div>
 
           <ul class="service-list">
-
-            <li class="service-item">
-
+            <li class="service-item class-card">
+              <div class="class-icon-box">
+                <ion-icon name="cube-outline"></ion-icon>
+              </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Game Designer</h4>
-
+                <div class="class-header">
+                  <h4 class="h4 service-item-title">Game Designer</h4>
+                  <span class="class-badge">SYSTEMS &amp; LOOPS</span>
+                </div>
                 <p class="service-item-text">
                   Designing, concepting and create some idea for games
                 </p>
               </div>
-
             </li>
 
-            <li class="service-item">
-
+            <li class="service-item class-card">
+              <div class="class-icon-box class-icon-box--gold">
+                <ion-icon name="book-outline"></ion-icon>
+              </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Narrative Designer</h4>
-
+                <div class="class-header">
+                  <h4 class="h4 service-item-title">Narrative Designer</h4>
+                  <span class="class-badge class-badge--gold">LORE &amp; CHOICES</span>
+                </div>
                 <p class="service-item-text">
                   Make a story and dialog choice matter for games
                 </p>
               </div>
-
             </li>
-
           </ul>
+        </section>
+
+        <!-- Sound Test + Codec Inspiration Grid -->
+        <section class="home-modules-grid">
+
+          <!-- Original Sound Test Deck -->
+          <div class="sound-test-panel">
+            <div class="module-header">
+              <span class="module-kicker">AUDIO // SOUND TEST</span>
+              <span class="module-badge">ORIGINAL OST</span>
+            </div>
+
+            <div class="sound-test-body">
+              <div class="visualizer" id="audio-visualizer" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+
+              <div class="track-info">
+                <p class="track-name" id="track-title">Track 01 — Original BGM</p>
+                <p class="music-hint" id="music-hint">click the music button to play music!</p>
+              </div>
+
+              <div class="sound-controls">
+                <button class="ctrl-btn" id="prev-track-btn" type="button" aria-label="Previous Track">
+                  <ion-icon name="play-skip-back-outline"></ion-icon>
+                </button>
+                <button class="btn-music" id="music-btn" type="button" aria-label="Toggle Music">
+                  <ion-icon name="musical-notes-outline"></ion-icon>
+                </button>
+                <button class="ctrl-btn" id="next-track-btn" type="button" aria-label="Next Track">
+                  <ion-icon name="play-skip-forward-outline"></ion-icon>
+                </button>
+              </div>
+
+              <div class="track-pills" role="group" aria-label="Select OST Track">
+                <button class="track-pill active" data-track="0" type="button">01</button>
+                <button class="track-pill" data-track="1" type="button">02</button>
+                <button class="track-pill" data-track="2" type="button">03</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inspiration Codec Quotes -->
+          <div class="codec-panel">
+            <div class="module-header">
+              <span class="module-kicker">CODEC // INSPIRATIONS</span>
+              <span class="codec-freq">140.85 MHz</span>
+            </div>
+
+            <div class="quote-block">
+              <p id="typewriter" class="quote"></p>
+              <p class="author" id="kojima-author">Hideo Kojima (Kojima Productions)</p>
+            </div>
+
+            <div class="codec-divider"></div>
+
+            <div class="quote-block">
+              <p id="fade-quote" class="fade-quote"></p>
+              <p class="author" id="fares-author">Josef Fares (Hazelight Studios)</p>
+            </div>
+          </div>
 
         </section>
 
-        <section class="quote-section">
-  <!-- Kojima -->
-  <p id="typewriter" class="quote"></p>
-  <p class="author" id="kojima-author">Hideo Kojima (Kojima Productions)</p>
-
-  <div style="margin: 50px 0;"></div>
-
-  <!-- Fares -->
-  <p id="fade-quote" class="fade-quote"></p>
-  <p class="author" id="fares-author">Josef Fares (Hazelight Studios)</p>
-
-  <button class="btn-music" id="music-btn" aria-label="Toggle Music">
-    <ion-icon name="musical-notes-outline"></ion-icon>
-  </button>
-  <span class="music-hint" id="music-hint">click the music button to play music!</span>
-</section>
-
-
-
+        <audio id="bg-music" preload="metadata"></audio>
       </article>
 
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
+      <!-- ============================================
+           #ABOUT: DOSSIER & QUEST LOG
+           ============================================ -->
+      <article class="page about" data-page="about">
+        <header class="article-header">
+          <span class="section-kicker">CHARACTER DOSSIER // LORE &amp; HISTORY</span>
+          <h2 class="h2 article-title">About Me</h2>
         </header>
 
-        <section class="about-text">
+        <!-- Quick Telemetry Strip -->
+        <section class="dossier-metrics">
+          <div class="metric-card">
+            <span class="metric-num">9+</span>
+            <span class="metric-label">Game Projects</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num">6+</span>
+            <span class="metric-label">Game Engines</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num">5</span>
+            <span class="metric-label">Industry Roles</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num">2</span>
+            <span class="metric-label">Awards &amp; Honors</span>
+          </div>
+        </section>
+
+        <!-- Narrative Bio -->
+        <section class="about-text dossier-bio">
           <p>
             Game Designer with hands-on experience using multiple game engines and tools, focused on gameplay systems, narrative design, and player experience.
-
-I have worked with engines such as Unity, Unreal Engine, RPG Maker, Ren’Py, Tyrano Visual Novel Builder, and Sandbox Engine, allowing me to adapt quickly across different project scopes from rapid prototyping to narrative-driven games and JRPG-inspired systems.
-
-My workflow includes creating structured Game Design Documents (GDDs), designing gameplay loops, balancing mechanics, and collaborating with teams using tools like Trello, Notion, and Google Docs. I also have basic programming experience in Python, C#, and JavaScript, enabling effective communication with engineers and implementation-level understanding.
-
-I’ve contributed to multiple indie and competitive projects, including game jams and competitions such as GAMESEED 2025, GIMJAM ITB 25, and Indie Game Ignite Compfest UI 17, as well as freelance QA testing for both indie and AAA titles.
-
-Currently open to opportunities in Game Design and Game Narrative roles where I can contribute to building polished, player-focused game experiences and Story-Driven in game.
-
+          </p>
+          <p>
+            I have worked with engines such as Unity, Unreal Engine, RPG Maker, Ren’Py, Tyrano Visual Novel Builder, and Sandbox Engine, allowing me to adapt quickly across different project scopes from rapid prototyping to narrative-driven games and JRPG-inspired systems.
+          </p>
+          <p>
+            My workflow includes creating structured Game Design Documents (GDDs), designing gameplay loops, balancing mechanics, and collaborating with teams using tools like Trello, Notion, and Google Docs. I also have basic programming experience in Python, C#, and JavaScript, enabling effective communication with engineers and implementation-level understanding.
+          </p>
+          <p>
+            I’ve contributed to multiple indie and competitive projects, including game jams and competitions such as GAMESEED 2025, GIMJAM ITB 25, and Indie Game Ignite Compfest UI 17, as well as freelance QA testing for both indie and AAA titles.
+          </p>
+          <p>
+            Currently open to opportunities in Game Design and Game Narrative roles where I can contribute to building polished, player-focused game experiences and Story-Driven in game.
           </p>
         </section>
 
-         <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">SMP IT ALBINA Pangkalpinang</h4>
-
-              <span>2016 - 2019</span>
-
-              <p class="timeline-text"></p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">SMK LA TANSA Islamic Boarding School</h4>
-
-              <span>2020 - 2023</span>
-
-              <p class="timeline-text"></p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">President University</h4>
-
-              <span>2023 - 2026</span>
-
-              <p class="timeline-text"></p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
+        <!-- Experience Quest Log -->
         <section class="timeline">
-
           <div class="title-wrapper">
             <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+              <ion-icon name="briefcase-outline"></ion-icon>
             </div>
-
-            <h3 class="h3">Experience</h3>
+            <div>
+              <h3 class="h3">Experience</h3>
+              <span class="timeline-sub">QUEST LOG // INDUSTRY &amp; STUDIO ROLES</span>
+            </div>
           </div>
 
           <ol class="timeline-list">
-
             <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Game Designer Intern at Agate International</h4>
-
-              <span>January 2026 - April 2026</span>
-
-              <p class="timeline-text"></p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Game Director,Lead Game Designer and Narrative Designer at AETHER GEAR</h4>
-
-              <span>October 2025 - Present</span>
-
-              <p class="timeline-text"></p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Game Developer Unity at Minilemon Technology</h4>
-
-              <span>September 2025 - December 2025</span>
-
-              <p class="timeline-text"></p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Junior Game Developer at Buzzy Wizzy Studio</h4>
-
-              <span>January 2025 - August 2025</span>
-
-              <p class="timeline-text"></p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Game QA Tester at IDEA FACTORY INTL</h4>
-
-              <span>October 2025 - November 2025</span>
-
-              <p class="timeline-text"></p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Achievement</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Best Game GIMJAM ITB 2025 Nominee</h4>
-
-              <span>March 2025</span>
-
-              <p class="timeline-text"></p>
-
-            </li>
-
-          </ol>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Most Creative GDD G2X UMN 2026</h4>
-
-              <span>November 2026</span>
-
-              <p class="timeline-text"></p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title></h4>
-
-              <time datetime="2021-06-14"></time>
-
-              <div data-modal-text>
-                <p>
-                  
-                </p>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <h4 class="h4 timeline-item-title">Game Designer Intern at Agate International</h4>
+                  <span class="quest-badge">COMPLETED</span>
+                </div>
+                <span class="timeline-date">January 2026 - April 2026</span>
               </div>
+            </li>
 
+            <li class="timeline-item">
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <h4 class="h4 timeline-item-title">Game Director, Lead Game Designer and Narrative Designer at AETHER GEAR</h4>
+                  <span class="quest-badge quest-badge--active">ACTIVE QUEST</span>
+                </div>
+                <span class="timeline-date">October 2025 - Present</span>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <h4 class="h4 timeline-item-title">Game Developer Unity at Minilemon Technology</h4>
+                  <span class="quest-badge">COMPLETED</span>
+                </div>
+                <span class="timeline-date">September 2025 - December 2025</span>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <h4 class="h4 timeline-item-title">Game QA Tester at IDEA FACTORY INTL</h4>
+                  <span class="quest-badge">COMPLETED</span>
+                </div>
+                <span class="timeline-date">October 2025 - November 2025</span>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <h4 class="h4 timeline-item-title">Junior Game Developer at Buzzy Wizzy Studio</h4>
+                  <span class="quest-badge">COMPLETED</span>
+                </div>
+                <span class="timeline-date">January 2025 - August 2025</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Education -->
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="school-outline"></ion-icon>
             </div>
+            <div>
+              <h3 class="h3">Education</h3>
+              <span class="timeline-sub">TRAINING GROUNDS // ACADEMICS</span>
+            </div>
+          </div>
 
-          </section>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <div class="timeline-card">
+                <h4 class="h4 timeline-item-title">President University</h4>
+                <span class="timeline-date">2023 - 2026</span>
+              </div>
+            </li>
 
-        </div>
+            <li class="timeline-item">
+              <div class="timeline-card">
+                <h4 class="h4 timeline-item-title">SMK LA TANSA Islamic Boarding School</h4>
+                <span class="timeline-date">2020 - 2023</span>
+              </div>
+            </li>
 
+            <li class="timeline-item">
+              <div class="timeline-card">
+                <h4 class="h4 timeline-item-title">SMP IT ALBINA Pangkalpinang</h4>
+                <span class="timeline-date">2016 - 2019</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Achievements / Trophies -->
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box icon-box--gold">
+              <ion-icon name="trophy-outline"></ion-icon>
+            </div>
+            <div>
+              <h3 class="h3">Achievement</h3>
+              <span class="timeline-sub">UNLOCKED TROPHIES</span>
+            </div>
+          </div>
+
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <div class="timeline-card timeline-card--trophy">
+                <div class="timeline-top">
+                  <h4 class="h4 timeline-item-title">Most Creative GDD G2X UMN 2026</h4>
+                  <span class="quest-badge quest-badge--gold">TROPHY</span>
+                </div>
+                <span class="timeline-date">November 2026</span>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-card timeline-card--trophy">
+                <div class="timeline-top">
+                  <h4 class="h4 timeline-item-title">Best Game GIMJAM ITB 2025 Nominee</h4>
+                  <span class="quest-badge quest-badge--gold">NOMINEE</span>
+                </div>
+                <span class="timeline-date">March 2025</span>
+              </div>
+            </li>
+          </ol>
+        </section>
       </article>
 
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="skill" data-page="skill">
-
-        <header>
+      <!-- ============================================
+           #SKILL: SKILL TREE & LOADOUT
+           ============================================ -->
+      <article class="page skill" data-page="skill">
+        <header class="article-header">
+          <span class="section-kicker">CHARACTER LOADOUT // STATS &amp; PROFICIENCY</span>
           <h2 class="h2 article-title">Skill</h2>
         </header>
 
-        <!--
-          - service
-        -->
+        <!-- Technical Skills with Category Filter -->
+        <section class="skill-section">
+          <div class="skill-section-header">
+            <h3 class="h3 skills-title">Tools and Technical skills</h3>
+            <div class="filter-pills" role="tablist" aria-label="Filter Technical Skills">
+              <button class="filter-pill active" data-skill-filter="all" type="button">All (31)</button>
+              <button class="filter-pill" data-skill-filter="engine" type="button">Engines</button>
+              <button class="filter-pill" data-skill-filter="code" type="button">Code</button>
+              <button class="filter-pill" data-skill-filter="design" type="button">Art &amp; Audio</button>
+              <button class="filter-pill" data-skill-filter="workflow" type="button">Production</button>
+            </div>
+          </div>
 
-        <section class="skill">
-
-          <h3 class="h3 skills-title">Tools and Technical skills</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
+          <ul class="skills-list content-card" id="technical-skills-list">
+            <li class="skills-item" data-skill-cat="engine">
               <div class="title-wrapper">
                 <h5 class="h5">Unity Engine</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="engine">
               <div class="title-wrapper">
                 <h5 class="h5">Unreal Engine</h5>
                 <data value="30">Beginner</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="30"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="engine">
               <div class="title-wrapper">
                 <h5 class="h5">RPG MAKER Engine</h5>
                 <data value="85">Expert</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="85"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="engine">
               <div class="title-wrapper">
                 <h5 class="h5">Ren'py Visual Novel Engine</h5>
                 <data value="85">Expert</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="85"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="engine">
               <div class="title-wrapper">
                 <h5 class="h5">Godot Engine</h5>
                 <data value="30">Beginner</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="30"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Live 2D Cubism</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="engine">
               <div class="title-wrapper">
                 <h5 class="h5">Sandbox Engine</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="code">
               <div class="title-wrapper">
                 <h5 class="h5">Python</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="code">
               <div class="title-wrapper">
                 <h5 class="h5">JavaScript</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="code">
               <div class="title-wrapper">
                 <h5 class="h5">HTML</h5>
                 <data value="85">Expert</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="85"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="code">
               <div class="title-wrapper">
                 <h5 class="h5">CSS</h5>
                 <data value="85">Expert</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="85"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="code">
               <div class="title-wrapper">
                 <h5 class="h5">C++</h5>
                 <data value="30">Beginner</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="30"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="code">
               <div class="title-wrapper">
                 <h5 class="h5">C#</h5>
                 <data value="85">Expert</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="85"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="code">
               <div class="title-wrapper">
                 <h5 class="h5">Android Studio</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Blender 3D</h5>
                 <data value="30">Beginner</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="30"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="workflow">
               <div class="title-wrapper">
                 <h5 class="h5">Trello</h5>
                 <data value="85">Expert</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="85"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="workflow">
               <div class="title-wrapper">
                 <h5 class="h5">Notion</h5>
                 <data value="85">Expert</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="85"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Aseprite</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="workflow">
               <div class="title-wrapper">
                 <h5 class="h5">Github</h5>
                 <data value="85">Expert</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="85"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="workflow">
               <div class="title-wrapper">
                 <h5 class="h5">Docker</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">FL Music Studio</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Figma</h5>
                 <data value="85">Expert</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="85"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Canva</h5>
                 <data value="85">Expert</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="85"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="workflow">
               <div class="title-wrapper">
                 <h5 class="h5">Whimsical</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Framer</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Spline</h5>
                 <data value="30">Beginner</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="30"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="code">
               <div class="title-wrapper">
                 <h5 class="h5">Vue 3</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Adobe XD</h5>
                 <data value="30">Beginner</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="30"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Adobe InDesign</h5>
                 <data value="30">Beginner</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="30"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Adobe Photoshop</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
 
-            <li class="skills-item">
-
+            <li class="skills-item" data-skill-cat="design">
               <div class="title-wrapper">
                 <h5 class="h5">Adobe Premiere Pro</h5>
                 <data value="55">Intermediate</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" data-width="55"></div>
               </div>
-
             </li>
-
           </ul>
-
         </section>
 
-        <section class="skill">
-
-          <h3 class="h3 skills-title">Soft skills</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Creativity</h5>
-                <data value="85"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="85"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Communication</h5>
-                <data value="55"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="55"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Teamwork</h5>
-                <data value="55"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="55"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Testing and Debugging</h5>
-                <data value="85"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="85"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Problem solving</h5>
-                <data value="85"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="85"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Designing and Editing</h5>
-                <data value="85"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="85"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Critical Thinking</h5>
-                <data value="85"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="85"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Theory and Concepting</h5>
-                <data value="85"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="85"></div>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">Language skills</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Bahasa Indonesia</h5>
-                <data value="100">Native</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="100"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">English</h5>
-                <data value="85">Fluent/Professional</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="85"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Malay</h5>
-                <data value="85">Fluent/Professional</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="85"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Arabic</h5>
-                <data value="55">Intermediate</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="55"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Japanese</h5>
-                <data value="35">Basic</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="35"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Spanish</h5>
-                <data value="35">Basic</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" data-width="35"></div>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-       
+        <!-- Soft Skills & Languages Two-Column Grid -->
+        <div class="skills-subgrid">
+          <section class="skill-section">
+            <h3 class="h3 skills-title">Soft skills</h3>
+            <ul class="skills-list skills-list--compact content-card">
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Creativity</h5>
+                  <data value="85">85%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="85"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Communication</h5>
+                  <data value="55">55%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="55"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Teamwork</h5>
+                  <data value="55">55%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="55"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Testing and Debugging</h5>
+                  <data value="85">85%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="85"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Problem solving</h5>
+                  <data value="85">85%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="85"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Designing and Editing</h5>
+                  <data value="85">85%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="85"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Critical Thinking</h5>
+                  <data value="85">85%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="85"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Theory and Concepting</h5>
+                  <data value="85">85%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="85"></div>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="skill-section">
+            <h3 class="h3 skills-title">Language skills</h3>
+            <ul class="skills-list skills-list--compact content-card">
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Bahasa Indonesia</h5>
+                  <data value="100">Native</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="100"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">English</h5>
+                  <data value="85">Fluent/Professional</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="85"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Malay</h5>
+                  <data value="85">Fluent/Professional</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="85"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Arabic</h5>
+                  <data value="55">Intermediate</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="55"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Japanese</h5>
+                  <data value="35">Basic</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="35"></div>
+                </div>
+              </li>
+
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Spanish</h5>
+                  <data value="35">Basic</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" data-width="35"></div>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
       </article>
 
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
-
-        <header>
+      <!-- ============================================
+           #PORTFOLIO: GAME ARCHIVE / BUILD VAULT
+           ============================================ -->
+      <article class="page portfolio" data-page="portfolio">
+        <header class="article-header">
+          <span class="section-kicker">GAME ARCHIVE // SHIPPED &amp; PROTOTYPE BUILDS</span>
           <h2 class="h2 article-title">Portfolio</h2>
         </header>
 
         <section class="projects">
+          <div class="portfolio-toolbar">
+            <ul class="filter-list" role="tablist" aria-label="Filter projects by engine">
+              <li class="filter-item">
+                <button class="filter-btn active" data-filter-btn="all" type="button">All Projects (9)</button>
+              </li>
+              <li class="filter-item">
+                <button class="filter-btn" data-filter-btn="unity" type="button">Unity</button>
+              </li>
+              <li class="filter-item">
+                <button class="filter-btn" data-filter-btn="unreal" type="button">Unreal Engine 5</button>
+              </li>
+              <li class="filter-item">
+                <button class="filter-btn" data-filter-btn="renpy" type="button">Ren'Py</button>
+              </li>
+              <li class="filter-item">
+                <button class="filter-btn" data-filter-btn="godot" type="button">Godot</button>
+              </li>
+            </ul>
 
-          <ul class="filter-list">
+            <span class="portfolio-hint">
+              <ion-icon name="play-circle-outline"></ion-icon>
+              <span>Hover card for preview • Click Inspect for gameplay trailer</span>
+            </span>
+          </div>
 
-            <li class="filter-item">
-              <h3 class="h3 skills-title">All Projects</h3>
-            </li>
-
-          </ul>
-
+          <!-- Mobile Select Dropdown -->
           <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-
+            <button class="filter-select" data-select type="button">
+              <span class="select-value" data-select-value>All Projects (9)</span>
               <div class="select-icon">
                 <ion-icon name="chevron-down"></ion-icon>
               </div>
-
             </button>
-
+            <ul class="select-list">
+              <li class="select-item"><button type="button" data-select-item="all">All Projects (9)</button></li>
+              <li class="select-item"><button type="button" data-select-item="unity">Unity</button></li>
+              <li class="select-item"><button type="button" data-select-item="unreal">Unreal Engine 5</button></li>
+              <li class="select-item"><button type="button" data-select-item="renpy">Ren'Py</button></li>
+              <li class="select-item"><button type="button" data-select-item="godot">Godot</button></li>
+            </ul>
           </div>
 
           <ul class="project-list">
 
-             <li class="project-item active" data-filter-item data-category="Game Development">
-  <a href="#" target="_blank">
-    <figure class="project-img video-wrapper">
-      
-      <!-- Thumbnail -->
-      <img class="thumbnail" src="./assets/images/project-1.jpg" alt="Invictus Preview" loading="lazy">
+            <!-- Project 1 -->
+            <li class="project-item active" data-filter-item data-category="unity"
+                data-title="Invictus: Blood and Salvation (Under Development)"
+                data-engine="Unity Engine"
+                data-platform="IN DEVELOPMENT"
+                data-img="./assets/images/project-1.jpg"
+                data-video=""
+                data-url="#">
+              <div class="game-card">
+                <figure class="project-img video-wrapper">
+                  <span class="platform-badge badge-dev">IN DEV</span>
+                  <img class="thumbnail" src="./assets/images/project-1.jpg" alt="Invictus: Blood and Salvation Preview" loading="lazy">
+                  <div class="card-hover-overlay">
+                    <span class="preview-pill">VIEW DETAILS</span>
+                  </div>
+                </figure>
+                <div class="game-card-body">
+                  <span class="project-category">Unity Engine</span>
+                  <h3 class="project-title">Invictus: Blood and Salvation (Under Development)</h3>
+                  <div class="game-card-actions">
+                    <button class="card-action-btn inspect-btn" type="button">
+                      <ion-icon name="eye-outline"></ion-icon>
+                      <span>Inspect</span>
+                    </button>
+                    <span class="card-action-btn card-action-btn--disabled">Coming Soon</span>
+                  </div>
+                </div>
+              </div>
+            </li>
 
-      <!-- Video -->
-      <video class="hover-video" autoplay loop muted playsinline>
-  <source src="#" type="video/mp4">
-</video>
+            <!-- Project 2 -->
+            <li class="project-item active" data-filter-item data-category="unreal"
+                data-title="Zozo and the Lost Dreams"
+                data-engine="Unreal Engine 5"
+                data-platform="STEAM"
+                data-img="./assets/images/project-2.png"
+                data-video="./assets/videos/zozo.mp4"
+                data-url="https://store.steampowered.com/app/3230120/Zozo_and_the_Lost_Dreams/">
+              <div class="game-card">
+                <figure class="project-img video-wrapper">
+                  <span class="platform-badge badge-steam">STEAM</span>
+                  <img class="thumbnail" src="./assets/images/project-2.png" alt="Zozo and the Lost Dreams Preview" loading="lazy">
+                  <video class="hover-video" loop muted playsinline preload="none">
+                    <source src="./assets/videos/zozo.mp4" type="video/mp4">
+                  </video>
+                  <div class="card-hover-overlay">
+                    <span class="preview-pill">PLAY TRAILER</span>
+                  </div>
+                </figure>
+                <div class="game-card-body">
+                  <span class="project-category">Unreal Engine 5</span>
+                  <h3 class="project-title">Zozo and the Lost Dreams</h3>
+                  <div class="game-card-actions">
+                    <button class="card-action-btn inspect-btn" type="button">
+                      <ion-icon name="play-outline"></ion-icon>
+                      <span>Trailer</span>
+                    </button>
+                    <a class="card-action-btn card-action-btn--link" href="https://store.steampowered.com/app/3230120/Zozo_and_the_Lost_Dreams/" target="_blank" rel="noopener noreferrer">
+                      <ion-icon name="open-outline"></ion-icon>
+                      <span>Steam</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
 
+            <!-- Project 3 -->
+            <li class="project-item active" data-filter-item data-category="unity"
+                data-title="RATURU: HOME FEVER"
+                data-engine="Unity Engine"
+                data-platform="BUILD"
+                data-img="./assets/images/project-3.jpg"
+                data-video="./assets/videos/raturu.mp4"
+                data-url="https://drive.google.com/drive/folders/1Qy2sOS1r0KJXxaU6aUFG45J2hQMl-NvU">
+              <div class="game-card">
+                <figure class="project-img video-wrapper">
+                  <span class="platform-badge badge-build">BUILD</span>
+                  <img class="thumbnail" src="./assets/images/project-3.jpg" alt="RATURU: HOME FEVER Preview" loading="lazy">
+                  <video class="hover-video" loop muted playsinline preload="none">
+                    <source src="./assets/videos/raturu.mp4" type="video/mp4">
+                  </video>
+                  <div class="card-hover-overlay">
+                    <span class="preview-pill">PLAY TRAILER</span>
+                  </div>
+                </figure>
+                <div class="game-card-body">
+                  <span class="project-category">Unity Engine</span>
+                  <h3 class="project-title">RATURU: HOME FEVER</h3>
+                  <div class="game-card-actions">
+                    <button class="card-action-btn inspect-btn" type="button">
+                      <ion-icon name="play-outline"></ion-icon>
+                      <span>Trailer</span>
+                    </button>
+                    <a class="card-action-btn card-action-btn--link" href="https://drive.google.com/drive/folders/1Qy2sOS1r0KJXxaU6aUFG45J2hQMl-NvU" target="_blank" rel="noopener noreferrer">
+                      <ion-icon name="open-outline"></ion-icon>
+                      <span>Open Build</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
 
-    </figure>
+            <!-- Project 4 -->
+            <li class="project-item active" data-filter-item data-category="unreal"
+                data-title="Port of Jumanah"
+                data-engine="Unreal Engine 5"
+                data-platform="STEAM"
+                data-img="./assets/images/project-4.jpg"
+                data-video="./assets/videos/poj.mp4"
+                data-url="https://store.steampowered.com/app/2998920/Port_of_Jumanah/">
+              <div class="game-card">
+                <figure class="project-img video-wrapper">
+                  <span class="platform-badge badge-steam">STEAM</span>
+                  <img class="thumbnail" src="./assets/images/project-4.jpg" alt="Port of Jumanah Preview" loading="lazy">
+                  <video class="hover-video" loop muted playsinline preload="none">
+                    <source src="./assets/videos/poj.mp4" type="video/mp4">
+                  </video>
+                  <div class="card-hover-overlay">
+                    <span class="preview-pill">PLAY TRAILER</span>
+                  </div>
+                </figure>
+                <div class="game-card-body">
+                  <span class="project-category">Unreal Engine 5</span>
+                  <h3 class="project-title">Port of Jumanah</h3>
+                  <div class="game-card-actions">
+                    <button class="card-action-btn inspect-btn" type="button">
+                      <ion-icon name="play-outline"></ion-icon>
+                      <span>Trailer</span>
+                    </button>
+                    <a class="card-action-btn card-action-btn--link" href="https://store.steampowered.com/app/2998920/Port_of_Jumanah/" target="_blank" rel="noopener noreferrer">
+                      <ion-icon name="open-outline"></ion-icon>
+                      <span>Steam</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
 
-    <h3 class="project-title">Invictus: Blood and Salvation (Under Development)</h3>
-    <p class="project-category">Unity Engine</p>
-  </a>
-</li>
+            <!-- Project 5 -->
+            <li class="project-item active" data-filter-item data-category="renpy"
+                data-title="The Everlasting Love (Remake Announced)"
+                data-engine="Ren'py Visual Novel Engine"
+                data-platform="REMAKE"
+                data-img="./assets/images/project-5.jpg"
+                data-video="./assets/videos/everlasting.mp4"
+                data-url="#">
+              <div class="game-card">
+                <figure class="project-img video-wrapper">
+                  <span class="platform-badge badge-dev">REMAKE</span>
+                  <img class="thumbnail" src="./assets/images/project-5.jpg" alt="The Everlasting Love Preview" loading="lazy">
+                  <video class="hover-video" loop muted playsinline preload="none">
+                    <source src="./assets/videos/everlasting.mp4" type="video/mp4">
+                  </video>
+                  <div class="card-hover-overlay">
+                    <span class="preview-pill">PLAY TRAILER</span>
+                  </div>
+                </figure>
+                <div class="game-card-body">
+                  <span class="project-category">Ren'py Visual Novel Engine</span>
+                  <h3 class="project-title">The Everlasting Love (Remake Announced)</h3>
+                  <div class="game-card-actions">
+                    <button class="card-action-btn inspect-btn" type="button">
+                      <ion-icon name="play-outline"></ion-icon>
+                      <span>Trailer</span>
+                    </button>
+                    <span class="card-action-btn card-action-btn--disabled">Remake Announced</span>
+                  </div>
+                </div>
+              </div>
+            </li>
 
-            <li class="project-item active" data-filter-item data-category="Game Development">
-  <a href="https://store.steampowered.com/app/3230120/Zozo_and_the_Lost_Dreams/" target="_blank">
-    <figure class="project-img video-wrapper">
-      
-      <!-- Thumbnail -->
-      <img class="thumbnail" src="./assets/images/project-2.png" alt="Zozo Preview" loading="lazy">
+            <!-- Project 6 -->
+            <li class="project-item active" data-filter-item data-category="godot"
+                data-title="Koko Adventure"
+                data-engine="Godot Engine"
+                data-platform="ITCH.IO"
+                data-img="./assets/images/project-6.jpg"
+                data-video="./assets/videos/jllg.mp4"
+                data-url="https://muhammad-fiqri.itch.io/koko-adventure">
+              <div class="game-card">
+                <figure class="project-img video-wrapper">
+                  <span class="platform-badge badge-itch">ITCH.IO</span>
+                  <img class="thumbnail" src="./assets/images/project-6.jpg" alt="Koko Adventure Preview" loading="lazy">
+                  <video class="hover-video" loop muted playsinline preload="none">
+                    <source src="./assets/videos/jllg.mp4" type="video/mp4">
+                  </video>
+                  <div class="card-hover-overlay">
+                    <span class="preview-pill">PLAY TRAILER</span>
+                  </div>
+                </figure>
+                <div class="game-card-body">
+                  <span class="project-category">Godot Engine</span>
+                  <h3 class="project-title">Koko Adventure</h3>
+                  <div class="game-card-actions">
+                    <button class="card-action-btn inspect-btn" type="button">
+                      <ion-icon name="play-outline"></ion-icon>
+                      <span>Trailer</span>
+                    </button>
+                    <a class="card-action-btn card-action-btn--link" href="https://muhammad-fiqri.itch.io/koko-adventure" target="_blank" rel="noopener noreferrer">
+                      <ion-icon name="open-outline"></ion-icon>
+                      <span>itch.io</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
 
-      <!-- Video -->
-      <video class="hover-video" autoplay loop muted playsinline>
-  <source src="./assets/videos/zozo.mp4" type="video/mp4">
-</video>
+            <!-- Project 7 -->
+            <li class="project-item active" data-filter-item data-category="unity"
+                data-title="Cyber Edu Game"
+                data-engine="Unity WebGL"
+                data-platform="WEBGL"
+                data-img="./assets/images/project-7.jpg"
+                data-video="./assets/videos/cyber.mp4"
+                data-url="https://drive.google.com/drive/folders/15MOyMRp8VFaGRvEXBa1HLc5gYC8z54rX">
+              <div class="game-card">
+                <figure class="project-img video-wrapper">
+                  <span class="platform-badge badge-build">WEBGL</span>
+                  <img class="thumbnail" src="./assets/images/project-7.jpg" alt="Cyber Edu Game Preview" loading="lazy">
+                  <video class="hover-video" loop muted playsinline preload="none">
+                    <source src="./assets/videos/cyber.mp4" type="video/mp4">
+                  </video>
+                  <div class="card-hover-overlay">
+                    <span class="preview-pill">PLAY TRAILER</span>
+                  </div>
+                </figure>
+                <div class="game-card-body">
+                  <span class="project-category">Unity WebGL</span>
+                  <h3 class="project-title">Cyber Edu Game</h3>
+                  <div class="game-card-actions">
+                    <button class="card-action-btn inspect-btn" type="button">
+                      <ion-icon name="play-outline"></ion-icon>
+                      <span>Trailer</span>
+                    </button>
+                    <a class="card-action-btn card-action-btn--link" href="https://drive.google.com/drive/folders/15MOyMRp8VFaGRvEXBa1HLc5gYC8z54rX" target="_blank" rel="noopener noreferrer">
+                      <ion-icon name="open-outline"></ion-icon>
+                      <span>Open Build</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
 
+            <!-- Project 8 -->
+            <li class="project-item active" data-filter-item data-category="unity"
+                data-title="Life as Debt Collector"
+                data-engine="Unity Engine"
+                data-platform="ITCH.IO"
+                data-img="./assets/images/project-8.jpg"
+                data-video="./assets/videos/ladc.mp4"
+                data-url="https://riuto.itch.io/life-as-debt-collector">
+              <div class="game-card">
+                <figure class="project-img video-wrapper">
+                  <span class="platform-badge badge-itch">ITCH.IO</span>
+                  <img class="thumbnail" src="./assets/images/project-8.jpg" alt="Life as Debt Collector Preview" loading="lazy">
+                  <video class="hover-video" loop muted playsinline preload="none">
+                    <source src="./assets/videos/ladc.mp4" type="video/mp4">
+                  </video>
+                  <div class="card-hover-overlay">
+                    <span class="preview-pill">PLAY TRAILER</span>
+                  </div>
+                </figure>
+                <div class="game-card-body">
+                  <span class="project-category">Unity Engine</span>
+                  <h3 class="project-title">Life as Debt Collector</h3>
+                  <div class="game-card-actions">
+                    <button class="card-action-btn inspect-btn" type="button">
+                      <ion-icon name="play-outline"></ion-icon>
+                      <span>Trailer</span>
+                    </button>
+                    <a class="card-action-btn card-action-btn--link" href="https://riuto.itch.io/life-as-debt-collector" target="_blank" rel="noopener noreferrer">
+                      <ion-icon name="open-outline"></ion-icon>
+                      <span>itch.io</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
 
-    </figure>
-
-    <h3 class="project-title">Zozo and the Lost Dreams</h3>
-    <p class="project-category">Unreal Engine 5</p>
-  </a>
-</li>
-
-            <li class="project-item active" data-filter-item data-category="Game Development">
-  <a href="https://drive.google.com/drive/folders/1Qy2sOS1r0KJXxaU6aUFG45J2hQMl-NvU" target="_blank">
-    <figure class="project-img video-wrapper">
-      
-      <!-- Thumbnail -->
-      <img class="thumbnail" src="./assets/images/project-3.jpg" alt="Raturu Preview" loading="lazy">
-
-      <!-- Video -->
-      <video class="hover-video" autoplay loop muted playsinline>
-  <source src="./assets/videos/raturu.mp4" type="video/mp4">
-</video>
-
-
-    </figure>
-
-    <h3 class="project-title">RATURU: HOME FEVER</h3>
-    <p class="project-category">Unity Engine</p>
-  </a>
-</li>
-
-            <li class="project-item active" data-filter-item data-category="Game Development">
-  <a href="https://store.steampowered.com/app/2998920/Port_of_Jumanah/" target="_blank">
-    <figure class="project-img video-wrapper">
-      
-      <!-- Thumbnail -->
-      <img class="thumbnail" src="./assets/images/project-4.jpg" alt="Jumanah Preview" loading="lazy">
-
-      <!-- Video -->
-      <video class="hover-video" autoplay loop muted playsinline>
-  <source src="./assets/videos/poj.mp4" type="video/mp4">
-</video>
-
-
-    </figure>
-
-    <h3 class="project-title">Port of Jumanah</h3>
-    <p class="project-category">Unreal Engine 5</p>
-  </a>
-</li>
-
-
-            <li class="project-item active" data-filter-item data-category="Game Development">
-  <a href="#" target="_blank">
-    <figure class="project-img video-wrapper">
-      
-      <!-- Thumbnail -->
-      <img class="thumbnail" src="./assets/images/project-5.jpg" alt="Everlasting Preview" loading="lazy">
-
-      <!-- Video -->
-      <video class="hover-video" autoplay loop muted playsinline>
-  <source src="./assets/videos/everlasting.mp4" type="video/mp4">
-</video>
-
-
-    </figure>
-
-    <h3 class="project-title">The Everlasting Love (Remake Announced)</h3>
-    <p class="project-category">Ren'py Visual Novel Engine</p>
-  </a>
-</li>
-
-            <li class="project-item active" data-filter-item data-category="Game Development">
-  <a href="https://muhammad-fiqri.itch.io/koko-adventure" target="_blank">
-    <figure class="project-img video-wrapper">
-      
-      <!-- Thumbnail -->
-      <img class="thumbnail" src="./assets/images/project-6.jpg" alt="Koko Preview" loading="lazy">
-
-      <!-- Video -->
-      <video class="hover-video" autoplay loop muted playsinline>
-  <source src="./assets/videos/jllg.mp4" type="video/mp4">
-</video>
-
-
-    </figure>
-
-    <h3 class="project-title">Koko Adventure</h3>
-    <p class="project-category">Godot Engine</p>
-  </a>
-</li>
-
-
-            <li class="project-item active" data-filter-item data-category="Game Development">
-  <a href="https://drive.google.com/drive/folders/15MOyMRp8VFaGRvEXBa1HLc5gYC8z54rX" target="_blank">
-    <figure class="project-img video-wrapper">
-      
-      <!-- Thumbnail -->
-      <img class="thumbnail" src="./assets/images/project-7.jpg" alt="Cyber Game Preview" loading="lazy">
-
-      <!-- Video -->
-      <video class="hover-video" autoplay loop muted playsinline>
-  <source src="./assets/videos/cyber.mp4" type="video/mp4">
-</video>
-
-
-    </figure>
-
-    <h3 class="project-title">Cyber Edu Game</h3>
-    <p class="project-category">Unity WebGL</p>
-  </a>
-</li>
-
-            <li class="project-item active" data-filter-item data-category="Game Development">
-  <a href="https://riuto.itch.io/life-as-debt-collector" target="_blank">
-    <figure class="project-img video-wrapper">
-      
-      <!-- Thumbnail -->
-      <img class="thumbnail" src="./assets/images/project-8.jpg" alt="LADC Preview" loading="lazy">
-
-      <!-- Video -->
-      <video class="hover-video" autoplay loop muted playsinline>
-  <source src="./assets/videos/ladc.mp4" type="video/mp4">
-</video>
-
-
-    </figure>
-
-    <h3 class="project-title">Life as Debt Collector</h3>
-    <p class="project-category">Unity Engine</p>
-  </a>
-</li>
-
-            <li class="project-item active" data-filter-item data-category="Game Development">
-  <a href="https://drive.google.com/drive/folders/1FfAzMkpeRBD7qI1YtnPmxNUtG3wz48Ac" target="_blank">
-    <figure class="project-img video-wrapper">
-      
-      <!-- Thumbnail -->
-      <img class="thumbnail" src="./assets/images/project-9.jpg" alt="Anomaly Preview" loading="lazy">
-
-      <!-- Video -->
-      <video class="hover-video" autoplay loop muted playsinline>
-  <source src="./assets/videos/anomaly.mp4" type="video/mp4">
-</video>
-
-
-    </figure>
-
-    <h3 class="project-title">Anomaly Chase</h3>
-    <p class="project-category">Unity Engine</p>
-  </a>
-</li>
+            <!-- Project 9 -->
+            <li class="project-item active" data-filter-item data-category="unity"
+                data-title="Anomaly Chase"
+                data-engine="Unity Engine"
+                data-platform="BUILD"
+                data-img="./assets/images/project-9.jpg"
+                data-video="./assets/videos/anomaly.mp4"
+                data-url="https://drive.google.com/drive/folders/1FfAzMkpeRBD7qI1YtnPmxNUtG3wz48Ac">
+              <div class="game-card">
+                <figure class="project-img video-wrapper">
+                  <span class="platform-badge badge-build">BUILD</span>
+                  <img class="thumbnail" src="./assets/images/project-9.jpg" alt="Anomaly Chase Preview" loading="lazy">
+                  <video class="hover-video" loop muted playsinline preload="none">
+                    <source src="./assets/videos/anomaly.mp4" type="video/mp4">
+                  </video>
+                  <div class="card-hover-overlay">
+                    <span class="preview-pill">PLAY TRAILER</span>
+                  </div>
+                </figure>
+                <div class="game-card-body">
+                  <span class="project-category">Unity Engine</span>
+                  <h3 class="project-title">Anomaly Chase</h3>
+                  <div class="game-card-actions">
+                    <button class="card-action-btn inspect-btn" type="button">
+                      <ion-icon name="play-outline"></ion-icon>
+                      <span>Trailer</span>
+                    </button>
+                    <a class="card-action-btn card-action-btn--link" href="https://drive.google.com/drive/folders/1FfAzMkpeRBD7qI1YtnPmxNUtG3wz48Ac" target="_blank" rel="noopener noreferrer">
+                      <ion-icon name="open-outline"></ion-icon>
+                      <span>Open Build</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
 
           </ul>
-
         </section>
-
       </article>
 
-    <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
+      <!-- ============================================
+           #CONTACT: COMMS TERMINAL
+           ============================================ -->
+      <article class="page contact" data-page="contact">
+        <header class="article-header">
+          <span class="section-kicker">TRANSMISSION UPLINK // RECRUITMENT</span>
           <h2 class="h2 article-title">Contact</h2>
         </header>
 
-        
+        <div class="contact-layout">
+          <section class="contact-form-panel">
+            <h3 class="h3 form-title">Contact Me!</h3>
+            <p class="form-subtitle">Open for Internship, Full-Time, Remote, and Hybrid Game Design / Narrative roles.</p>
 
-        <section class="contact-form">
+            <form action="https://formspree.io/f/mblywjbe" method="POST" class="form" data-form>
+              <div class="input-wrapper">
+                <label class="field-group">
+                  <span class="field-label">CALLSIGN / FULL NAME</span>
+                  <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
+                </label>
 
-          <h3 class="h3 form-title">Contact Me!</h3>
+                <label class="field-group">
+                  <span class="field-label">FREQUENCY / EMAIL</span>
+                  <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+                </label>
+              </div>
 
-          <form action="https://formspree.io/f/mblywjbe" method="POST" class="form" data-form>
+              <label class="field-group">
+                <span class="field-label">MISSION BRIEF / MESSAGE</span>
+                <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
+              </label>
 
+              <button class="form-btn" type="submit" disabled data-form-btn>
+                <ion-icon name="paper-plane"></ion-icon>
+                <span>Send Message</span>
+              </button>
+            </form>
+          </section>
 
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+          <aside class="contact-channels-panel">
+            <h4 class="channels-title">DIRECT CHANNELS</h4>
+            <div class="channel-card">
+              <span class="channel-label">PRIMARY EMAIL</span>
+              <p class="channel-value">rayhanshidqi07@gmail.com</p>
+              <button class="copy-email-btn" id="copy-email-btn" type="button">
+                <ion-icon name="copy-outline"></ion-icon>
+                <span>Copy Email</span>
+              </button>
             </div>
 
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
+            <div class="channel-card">
+              <span class="channel-label">CURRICULUM VITAE</span>
+              <p class="channel-value">cvrayhan.pdf</p>
+              <a href="./assets/cv/cvrayhan.pdf" download class="copy-email-btn">
+                <ion-icon name="download-outline"></ion-icon>
+                <span>Download CV</span>
+              </a>
+            </div>
 
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
+            <div class="channel-card">
+              <span class="channel-label">BASE COORDINATES</span>
+              <p class="channel-value">Jakarta, Indonesia</p>
+              <span class="channel-meta">UTC+7 // Remote &amp; Hybrid Ready</span>
+            </div>
+          </aside>
+        </div>
       </article>
 
     </div>
-
   </main>
 
+  <!-- ============================================
+       #GAME INSPECTOR MODAL (VIDEO TRAILER & DETAILS)
+       ============================================ -->
+  <div class="game-modal-backdrop" id="game-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-game-title">
+    <div class="game-modal-panel">
+      <div class="game-modal-header">
+        <div>
+          <span class="modal-engine-tag" id="modal-game-engine">Unity Engine</span>
+          <h3 class="modal-game-title" id="modal-game-title">Project Title</h3>
+        </div>
+        <button class="modal-close-btn" id="close-game-modal" type="button" aria-label="Close Preview">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
 
+      <div class="game-modal-media">
+        <video id="modal-game-video" controls playsinline></video>
+        <img id="modal-game-img" src="" alt="" hidden>
+      </div>
 
+      <div class="game-modal-footer">
+        <span class="modal-platform-tag" id="modal-game-platform">STEAM</span>
+        <a id="modal-game-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-tactical btn-primary">
+          <ion-icon name="open-outline"></ion-icon>
+          <span>Launch Project Page</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
-
-
-  <!--
-    - custom js link
-  -->
+  <!-- Scripts -->
   <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
 </body>
 
 </html>
